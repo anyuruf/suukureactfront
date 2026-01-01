@@ -13,9 +13,11 @@ interface IOwnProps extends PathRouteProps {
 export const PrivateRoute = ({ children, hasAnyAuthorities = [], ...rest }: IOwnProps) => {
   const { tokenData, token }: IAuthContext = useContext(AuthContext);
   const isAuthenticated = Boolean(token);
-  const userRoles: string[] = tokenData?.realm_access?.roles || [];
+  function hasClientRole(clientId: string, role: string): boolean {
+    return tokenData?.resource_access?.[clientId]?.roles?.includes(role) ?? false;
+  }
 
-  const isAuthorized = hasAnyAuthorities.length === 0 || hasAnyAuthorities.some(role => userRoles.includes(role));
+  const isAuthorized = hasClientRole('suuku-pkce', 'ROLE_ADMIN');
   const pageLocation = useLocation();
 
   if (!children) {

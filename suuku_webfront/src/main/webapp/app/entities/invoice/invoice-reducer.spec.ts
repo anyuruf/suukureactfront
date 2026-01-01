@@ -45,12 +45,7 @@ describe('Entities reducer tests', () => {
     [key: string]: any;
   }
 
-  function testMultipleTypes(
-    types: string[],
-    payload: any,
-    testFunction: TestFunction,
-    error?: ErrorObject
-  ): void {
+  function testMultipleTypes(types: string[], payload: any, testFunction: TestFunction, error?: ErrorObject): void {
     types.forEach(e => {
       testFunction(reducer(undefined, { type: e, payload, error }));
     });

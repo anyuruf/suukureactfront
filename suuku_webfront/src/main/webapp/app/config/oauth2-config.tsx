@@ -9,7 +9,7 @@ export const authConfig: TAuthConfig = {
   logoutEndpoint: 'http://localhost:9080/realms/suuku-realm/protocol/openid-connect/logout',
   tokenEndpoint: 'http://localhost:9080/realms/suuku-realm/protocol/openid-connect/token',
   redirectUri: 'http://localhost:9000/',
-  scope: 'profile email offline_access',
+  scope: 'openid profile email offline_access',
   // Example to redirect back to original path after login has completed
   // preLogin: () => localStorage.setItem('preLoginPath', window.location.pathname),
   // postLogin: () => window.location.replace(localStorage.getItem('preLoginPath') || ''),

@@ -8,7 +8,7 @@ import { REDIRECT_URL } from 'app/shared/util/url-utils';
 import { AuthContext, IAuthContext } from 'react-oauth2-code-pkce';
 
 export const Home = () => {
-  const { tokenData: account, logIn }: IAuthContext = useContext(AuthContext);
+  const { tokenData: account, logIn, token }: IAuthContext = useContext(AuthContext);
 
   const handleLogin: MouseEventHandler<HTMLAnchorElement> = event => {
     logIn();
@@ -26,6 +26,10 @@ export const Home = () => {
         <p className="lead">
           <Translate contentKey="home.subtitle">This is your homepage</Translate>
         </p>
+        <h4>Access Token</h4>
+        <pre>{token}</pre>
+        <h4>User Information from JWT</h4>
+        <pre>{JSON.stringify(account, null, 2)}</pre>
         {account?.preferred_username ? (
           <div>
             <Alert color="success">

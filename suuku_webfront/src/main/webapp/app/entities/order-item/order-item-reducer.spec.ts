@@ -15,7 +15,6 @@ import reducer, {
   updateEntity,
 } from './order-item.reducer';
 
-
 describe('Entities reducer tests', () => {
   function isEmpty(element): boolean {
     if (element instanceof Array) {
@@ -69,7 +68,6 @@ describe('Entities reducer tests', () => {
     });
 
     it('should set state to updating', () => {
-
       interface TestState {
         errorMessage: string | null;
         updateSuccess: boolean;
@@ -81,9 +79,9 @@ describe('Entities reducer tests', () => {
         {},
         (state: TestState) => {
           expect(state).toMatchObject({
-        errorMessage: null,
-        updateSuccess: false,
-        updating: true,
+            errorMessage: null,
+            updateSuccess: false,
+            updating: true,
           });
         },
       );
@@ -120,9 +118,9 @@ describe('Entities reducer tests', () => {
         'some message',
         (state: TestState) => {
           expect(state).toMatchObject({
-        errorMessage: null,
-        updateSuccess: false,
-        updating: false,
+            errorMessage: null,
+            updateSuccess: false,
+            updating: false,
           });
         },
         {
@@ -268,8 +266,8 @@ describe('Entities reducer tests', () => {
       expect(deleteEntity.fulfilled.match(result)).toBe(true);
     });
 
-    it('dispatches RESET actions', async () => {
-      await store.dispatch(reset());
+    it('dispatches RESET actions', () => {
+      store.dispatch(reset());
       expect(store.getState()).toEqual([expect.any(Object), expect.objectContaining(reset())]);
     });
   });
