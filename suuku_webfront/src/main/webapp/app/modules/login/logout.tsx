@@ -1,14 +1,20 @@
-import React, { useContext, useEffect } from 'react';
+import React, { useLayoutEffect } from 'react';
 
-import { AuthContext, IAuthContext } from 'react-oauth2-code-pkce';
+import { useAppDispatch, useAppSelector } from 'app/config/store';
+import { logout } from 'app/shared/reducers/authentication';
 
 export const Logout = () => {
-  const { logOut }: IAuthContext = useContext(AuthContext);
+  const authentication = useAppSelector(state => state.authentication);
+  const dispatch = useAppDispatch();
 
-  useEffect(() => {
-    // Trigger OIDC logout right away
-    logOut();
-  }, [logOut]);
+  useLayoutEffect(() => {
+    dispatch(logout());
+    if (authentication.logoutUrl) {
+      window.location.href = authentication.logoutUrl;
+    } else if (!authentication.isAuthenticated) {
+      window.location.href = '/';
+    }
+  });
 
   return (
     <div className="p-5">

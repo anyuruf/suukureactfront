@@ -1,18 +1,25 @@
 import './home.scss';
 
-import React, { MouseEventHandler, useContext, useEffect } from 'react';
+import React, { useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Translate } from 'react-jhipster';
 import { Alert, Col, Row } from 'reactstrap';
 
-import { REDIRECT_URL } from 'app/shared/util/url-utils';
-import { AuthContext, IAuthContext } from 'react-oauth2-code-pkce';
+import { REDIRECT_URL, getLoginUrl } from 'app/shared/util/url-utils';
+import { useAppSelector } from 'app/config/store';
 
 export const Home = () => {
-  const { tokenData: account, logIn, token }: IAuthContext = useContext(AuthContext);
+  const account = useAppSelector(state => state.authentication.account);
+  const pageLocation = useLocation();
+  const navigate = useNavigate();
 
-  const handleLogin: MouseEventHandler<HTMLAnchorElement> = event => {
-    logIn();
-  };
+  useEffect(() => {
+    const redirectURL = localStorage.getItem(REDIRECT_URL);
+    if (redirectURL) {
+      localStorage.removeItem(REDIRECT_URL);
+      location.href = `${location.origin}${redirectURL}`;
+    }
+  });
 
   return (
     <Row>
@@ -26,15 +33,11 @@ export const Home = () => {
         <p className="lead">
           <Translate contentKey="home.subtitle">This is your homepage</Translate>
         </p>
-        <h4>Access Token</h4>
-        <pre>{token}</pre>
-        <h4>User Information from JWT</h4>
-        <pre>{JSON.stringify(account, null, 2)}</pre>
-        {account?.preferred_username ? (
+        {account?.login ? (
           <div>
             <Alert color="success">
-              <Translate contentKey="home.logged.message" interpolate={{ username: account.preferred_username }}>
-                You are logged in as user {account.preferred_username}.
+              <Translate contentKey="home.logged.message" interpolate={{ username: account.login }}>
+                You are logged in as user {account.login}.
               </Translate>
             </Alert>
           </div>
@@ -42,8 +45,14 @@ export const Home = () => {
           <div>
             <Alert color="warning">
               <Translate contentKey="global.messages.info.authenticated.prefix">If you want to </Translate>
-
-              <a className="alert-link" onClick={handleLogin}>
+              <a
+                className="alert-link"
+                onClick={() =>
+                  navigate(getLoginUrl(), {
+                    state: { from: pageLocation },
+                  })
+                }
+              >
                 <Translate contentKey="global.messages.info.authenticated.link">sign in</Translate>
               </a>
               <Translate contentKey="global.messages.info.authenticated.suffix">

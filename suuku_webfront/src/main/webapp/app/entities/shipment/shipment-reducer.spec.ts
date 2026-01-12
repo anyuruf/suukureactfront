@@ -25,7 +25,7 @@ describe('Entities reducer tests', () => {
     updateSuccess: false,
   };
 
-  function testInitialState(state: EntityState<IShipment>) {
+  function testInitialState(state) {
     expect(state).toMatchObject({
       loading: false,
       errorMessage: null,

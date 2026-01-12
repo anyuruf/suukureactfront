@@ -1,17 +1,5 @@
 /* eslint no-console: off */
-interface Action {
-  type: string;
-  payload?: unknown;
-  meta?: unknown;
-  error?: unknown;
-}
-
-type MiddlewareAPI = (action: Action) => unknown;
-type Next = (action: Action) => unknown;
-
-const DEVELOPMENT = process.env.NODE_ENV === 'development';
-
-const loggerMiddleware = (): ((next: Next) => (action: Action) => unknown) => (next: Next) => (action: Action) => {
+export default () => next => action => {
   if (DEVELOPMENT) {
     const { type, payload, meta, error } = action;
 
@@ -26,5 +14,3 @@ const loggerMiddleware = (): ((next: Next) => (action: Action) => unknown) => (n
 
   return next(action);
 };
-
-export default loggerMiddleware;

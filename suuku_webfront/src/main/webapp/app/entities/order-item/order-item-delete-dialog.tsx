@@ -9,7 +9,6 @@ import { deleteEntity, getEntity } from './order-item.reducer';
 
 export const OrderItemDeleteDialog = () => {
   const dispatch = useAppDispatch();
-
   const pageLocation = useLocation();
   const navigate = useNavigate();
   const { id } = useParams<'id'>();

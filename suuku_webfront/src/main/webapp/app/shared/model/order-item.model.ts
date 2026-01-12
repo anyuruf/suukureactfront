@@ -1,6 +1,5 @@
-// Update the import path below to the correct location of product.model.ts
-import { IProduct } from 'app/shared/model/product.model';
-import { IProductOrder } from 'app/shared/model/product-order.model';
+import { IProduct } from './product.model';
+import { IProductOrder } from './product-order.model';
 import { OrderItemStatus } from 'app/shared/model/enumerations/order-item-status.model';
 
 export interface IOrderItem {

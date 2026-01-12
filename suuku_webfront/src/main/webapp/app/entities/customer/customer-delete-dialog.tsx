@@ -9,7 +9,6 @@ import { deleteEntity, getEntity } from './customer.reducer';
 
 export const CustomerDeleteDialog = () => {
   const dispatch = useAppDispatch();
-
   const pageLocation = useLocation();
   const navigate = useNavigate();
   const { id } = useParams<'id'>();
