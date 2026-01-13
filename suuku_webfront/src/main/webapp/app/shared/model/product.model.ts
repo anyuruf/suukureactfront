@@ -1,5 +1,5 @@
-import { IProductCategory } from 'app/shared/model/product-category.model';
 import { Size } from 'app/shared/model/enumerations/size.model';
+import { IProductCategory } from './product-category.model';
 
 export interface IProduct {
   id?: number;

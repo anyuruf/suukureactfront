@@ -16,13 +16,7 @@ import reducer, {
 } from './product-category.reducer';
 
 describe('Entities reducer tests', () => {
-  interface EmptyCheckableObject {
-    [key: string]: unknown;
-  }
-
-  type EmptyCheckableArray = unknown[];
-
-  function isEmpty(element: EmptyCheckableArray | EmptyCheckableObject): boolean {
+  function isEmpty(element): boolean {
     if (element instanceof Array) {
       return element.length === 0;
     }
@@ -49,20 +43,8 @@ describe('Entities reducer tests', () => {
     expect(isEmpty(state.entity));
   }
 
-  interface TestMultipleTypesOptions {
-    types: string[];
-    payload: unknown;
-    testFunction: (state: EntityState<IProductCategory>) => void;
-    error?: unknown;
-  }
-
-  function testMultipleTypes(
-    types: string[],
-    payload: unknown,
-    testFunction: (state: EntityState<IProductCategory>) => void,
-    error?: unknown,
-  ): void {
-    types.forEach((e: string) => {
+  function testMultipleTypes(types, payload, testFunction, error?) {
+    types.forEach(e => {
       testFunction(reducer(undefined, { type: e, payload, error }));
     });
   }

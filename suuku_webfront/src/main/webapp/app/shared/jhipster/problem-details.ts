@@ -15,7 +15,7 @@ export type ProblemDetails = {
   instance: string;
 };
 
-export const ProblemWithMessageType = 'https://www.suuku.net/problem/problem-with-message';
+export const ProblemWithMessageType = 'https://www.jhipster.tech/problem/problem-with-message';
 
 export type FieldErrorVM = { message: string; objectName: string; field: string };
 
@@ -30,4 +30,4 @@ export type ProblemWithMessage = ProblemDetails & {
   fieldErrors?: FieldErrorVM[];
 };
 
-export const isProblemWithMessage = (data: { type: string }): data is ProblemWithMessage => data?.type === ProblemWithMessageType;
+export const isProblemWithMessage = (data: any): data is ProblemWithMessage => data?.type === ProblemWithMessageType;

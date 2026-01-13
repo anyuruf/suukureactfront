@@ -10,7 +10,6 @@ import { overridePaginationStateWithQueryParams } from 'app/shared/util/entity-u
 import { useAppDispatch, useAppSelector } from 'app/config/store';
 
 import { getEntities } from './shipment.reducer';
-import { HandlePagination, SortFunction } from 'app/shared/model/pagination.model';
 
 export const Shipment = () => {
   const dispatch = useAppDispatch();
@@ -63,7 +62,7 @@ export const Shipment = () => {
     }
   }, [pageLocation.search]);
 
-  const sort: SortFunction = p => () => {
+  const sort = p => () => {
     setPaginationState({
       ...paginationState,
       order: paginationState.order === ASC ? DESC : ASC,
@@ -71,7 +70,7 @@ export const Shipment = () => {
     });
   };
 
-  const handlePagination: HandlePagination = currentPage =>
+  const handlePagination = currentPage =>
     setPaginationState({
       ...paginationState,
       activePage: currentPage,

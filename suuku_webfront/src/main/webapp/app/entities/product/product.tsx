@@ -7,7 +7,7 @@ import { faSort, faSortDown, faSortUp } from '@fortawesome/free-solid-svg-icons'
 import { ASC, DESC, ITEMS_PER_PAGE, SORT } from 'app/shared/util/pagination.constants';
 import { overridePaginationStateWithQueryParams } from 'app/shared/util/entity-utils';
 import { useAppDispatch, useAppSelector } from 'app/config/store';
-import { SortFunction, HandlePagination } from 'app/shared/model/pagination.model';
+
 import { getEntities } from './product.reducer';
 
 export const Product = () => {
@@ -61,7 +61,7 @@ export const Product = () => {
     }
   }, [pageLocation.search]);
 
-  const sort: SortFunction = p => () => {
+  const sort = p => () => {
     setPaginationState({
       ...paginationState,
       order: paginationState.order === ASC ? DESC : ASC,
@@ -69,7 +69,7 @@ export const Product = () => {
     });
   };
 
-  const handlePagination: HandlePagination = currentPage =>
+  const handlePagination = currentPage =>
     setPaginationState({
       ...paginationState,
       activePage: currentPage,

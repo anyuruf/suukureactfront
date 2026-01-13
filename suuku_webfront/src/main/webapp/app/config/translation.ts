@@ -12,10 +12,6 @@ export const languages: any = {
 
 export const locales = Object.keys(languages).sort();
 
-interface LocaleStore {
-  dispatch: (action: unknown) => void;
-}
-
-export const registerLocale = (store: LocaleStore): void => {
+export const registerLocale = store => {
   store.dispatch(setLocale(Storage.session.get('locale', 'en')));
 };

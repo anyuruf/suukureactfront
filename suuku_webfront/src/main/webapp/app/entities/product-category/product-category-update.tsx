@@ -39,26 +39,12 @@ export const ProductCategoryUpdate = () => {
     }
   }, [updateSuccess]);
 
-  interface ProductCategoryFormValues {
-    id?: number | string;
-    name?: string;
-    description?: string;
-    [key: string]: any;
-  }
-
-  interface ProductCategoryEntity {
-    id?: number;
-    name?: string;
-    description?: string;
-    [key: string]: any;
-  }
-
-  const saveEntity = (values: ProductCategoryFormValues) => {
+  const saveEntity = values => {
     if (values.id !== undefined && typeof values.id !== 'number') {
       values.id = Number(values.id);
     }
 
-    const entity: ProductCategoryEntity = {
+    const entity = {
       ...productCategoryEntity,
       ...values,
     };
